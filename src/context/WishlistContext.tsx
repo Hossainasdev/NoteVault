@@ -4,6 +4,8 @@ import { NoteDocument } from '../services/db';
 interface WishlistContextType {
   wishlist: NoteDocument[];
   toggleWishlist: (note: NoteDocument) => void;
+  removeFromWishlist: (noteId: string) => void;
+  clearWishlist: () => void;
   isInWishlist: (noteId: string) => boolean;
 }
 
@@ -29,12 +31,20 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const removeFromWishlist = (noteId: string) => {
+    setWishlist((prev) => prev.filter((item) => item.id !== noteId));
+  };
+
+  const clearWishlist = () => {
+    setWishlist([]);
+  };
+
   const isInWishlist = (noteId: string) => {
     return wishlist.some((item) => item.id === noteId);
   };
 
   return (
-    <WishlistContext.Provider value={{ wishlist, toggleWishlist, isInWishlist }}>
+    <WishlistContext.Provider value={{ wishlist, toggleWishlist, removeFromWishlist, clearWishlist, isInWishlist }}>
       {children}
     </WishlistContext.Provider>
   );

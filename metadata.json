@@ -1,7 +1,7 @@
 {
   "name": "NoteVault",
-  "description": "Premium educational notes marketplace for students.",
-  "requestFramePermissions": [],
+  "description": "Premium educational notes marketplace with advanced multi-facet filtering, Gemini AI study studio, voice tutoring, music generator, diagram creator & editor, video animator, Google search grounding, Google maps study finder, and lecture transcription.",
+  "requestFramePermissions": ["microphone", "geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
 
