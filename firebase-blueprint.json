@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Note": {
+      "title": "Note",
+      "description": "A study note or textbook uploaded by a student or provided as an open educational resource.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Title of the note or study material",
+          "maxLength": 200
+        },
+        "class": {
+          "type": "string",
+          "description": "Target class or grade level (e.g., Class 9, Class 10, Class 11, Class 12, University)",
+          "maxLength": 50
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject category (e.g., Physics, Chemistry, Math, Biology, English, History, Computer Science)",
+          "maxLength": 50
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in INR (0 for free resources)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the note contents",
+          "maxLength": 2000
+        },
+        "coverImage": {
+          "type": "string",
+          "description": "URL of the cover thumbnail image",
+          "maxLength": 500
+        },
+        "fileUrl": {
+          "type": "string",
+          "description": "URL to download the study note PDF or document",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Approval status of the note in the marketplace",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "authorId": {
+          "type": "string",
+          "description": "User ID of the author or publisher",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the author or organization",
+          "maxLength": 100
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average review rating from 0 to 5"
+        },
+        "purchases": {
+          "type": "number",
+          "description": "Number of purchases or downloads"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "externalUrl": {
+          "type": "string",
+          "description": "Optional external URL for open educational resources",
+          "maxLength": 500
+        }
+      },
+      "required": ["title", "class", "subject", "price", "description", "coverImage", "status", "authorId", "authorName"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Record of a purchased or claimed study note by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the purchaser",
+          "maxLength": 128
+        },
+        "noteId": {
+          "type": "string",
+          "description": "Firestore document ID of the purchased note",
+          "maxLength": 128
+        },
+        "noteData": {
+          "type": "object",
+          "description": "Snapshot copy of the note metadata at time of purchase"
+        },
+        "purchasedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when purchase was recorded"
+        }
+      },
+      "required": ["userId", "noteId", "noteData"]
+    }
+  },
+  "firestore": {
+    "/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Collection of all study notes and textbooks in the marketplace."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": "Purchase",
+      "description": "Collection of user purchase records."
+    }
+  }
+}

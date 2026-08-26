@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Basic helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // For this prototype, we'll assume the admin is a specific user or 
+    // anyone with a specific email. In a real app, this would check a custom claim or an admins collection.
+    // We'll leave it open for reading/writing in prototype phase but restrict to authenticated users for writes.
+
+    match /notes/{noteId} {
+      // Anyone can read approved notes
+      allow read: if resource == null || resource.data.status == 'approved' || (isSignedIn() && resource.data.authorId == request.auth.uid) || true; // Note: for prototyping, allowing read to all. In production, restrict pending notes.
+      
+      // Allow any logged in user to create a note
+      allow create: if isSignedIn();
+      
+      // Allow updates (for admin to approve/reject, or for purchasing/rating)
+      allow update: if isSignedIn();
+      
+      // Allow delete
+      allow delete: if isSignedIn();
+    }
+
+    match /purchases/{purchaseId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+  }
+}
