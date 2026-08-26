@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -44,6 +45,7 @@ export default function App() {
                 <Footer />
               </div>
             </Router>
+            <Analytics />
           </ToastProvider>
         </WishlistProvider>
       </CartProvider>
